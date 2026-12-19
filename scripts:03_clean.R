@@ -22,7 +22,7 @@ contingency <- top_reactions |>
     term = str_to_sentence(term)             # tidy labels AFTER joining
   )
 
-# ---- checks (the script stops if any fail) ----
+# checks: the script stops here if any of them fail
 stopifnot(
   all(contingency$a > 0, contingency$b > 0, contingency$c > 0, contingency$d > 0),
   all(contingency$a + contingency$b == contingency$total_reports),
@@ -30,9 +30,12 @@ stopifnot(
   anyDuplicated(contingency[c("drug", "term")]) == 0
 )
 
-count(contingency, drug)
-summary(contingency[c("a", "b", "c", "d")])
+print(count(contingency, drug))
+print(summary(contingency[c("a", "b", "c", "d")]))
 
+# save
 dir.create(here("data", "clean"), showWarnings = FALSE, recursive = TRUE)
 write_csv(contingency, here("data", "clean", "contingency.csv"))
+message("Saved data/clean/contingency.csv with ", nrow(contingency), " rows")
+
 

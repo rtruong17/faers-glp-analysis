@@ -112,3 +112,5 @@ write_csv(by_category, here("data", "clean", "validation_summary_by_category.csv
 
 message("Saved validation summaries and figure")
 
+write_csv(validation, here("data", "clean", "validation_clean.csv"))
+

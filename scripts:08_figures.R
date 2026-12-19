@@ -22,6 +22,7 @@ p <- ggplot(plot_data, aes(x = ror, y = label_id, color = on_label)) +
   labs(
     title = "Top disproportionality signals by drug",
     subtitle = "Reporting odds ratio with 95% CI (log scale); dashed line = no association",
+    caption = "95% CIs are narrower than the points because of the large number of reports.",
     x = "Reporting odds ratio (log scale)", y = NULL
   ) +
   theme_minimal() +

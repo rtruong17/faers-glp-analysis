@@ -1,0 +1,13 @@
+drug,on_label,n,percent
+dulaglutide,yes,1,10
+dulaglutide,related,4,40
+dulaglutide,no,5,50
+exenatide,yes,2,20
+exenatide,related,3,30
+exenatide,no,5,50
+liraglutide,yes,2,20
+liraglutide,related,3,30
+liraglutide,no,5,50
+semaglutide,yes,5,50
+semaglutide,related,2,20
+semaglutide,no,3,30

@@ -1,0 +1,10 @@
+category,on_label,n,percent
+expected pharmacologic,yes,9,45
+expected pharmacologic,related,9,45
+expected pharmacologic,no,2,10
+indication-related,no,11,100
+other,yes,1,20
+other,related,2,40
+other,no,2,40
+product use or lack of efficacy,related,1,25
+product use or lack of efficacy,no,3,75

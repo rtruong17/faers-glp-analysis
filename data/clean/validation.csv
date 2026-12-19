@@ -1,0 +1,42 @@
+validation
+drug,term,a,ror,lower,upper,category,on_label,notes
+dulaglutide,Accidental underdose,2370,47.41555288370890,45.349710302140200,49.57550203273710,product use or lack of efficacy,no,"Not an adverse reaction. Label only gives missed-dose and administration instructions (2.3, 2.4)"
+dulaglutide,Impaired gastric emptying,2003,41.259395376065300,39.33063506730050,43.2827414021037,expected pharmacologic,related,"Not a listed reaction term, but the label says it delays gastric emptying (12.1, 12.2, 7.1) and isn't recommended in severe gastroparesis (5.6)"
+dulaglutide,Glycosylated haemoglobin increased,2979,32.413100381074300,31.179077314607700,33.69596430685190,indication-related,no,"HbA1c is the efficacy outcome in the trials (14), not an adverse reaction"
+dulaglutide,Extra dose administered,3202,20.823438779235900,20.072937484430800,21.602000351414000,product use or lack of efficacy,no,"Label has missed-dose and administration instructions only (2.3, 2.4)"
+dulaglutide,Blood glucose increased,9960,14.59410956554660,14.28584572334440,14.909025208296600,indication-related,no,"Diabetes marker, not a listed reaction"
+dulaglutide,Eructation,1107,14.385917480313900,13.5342340760827,15.291195688430200,expected pharmacologic,yes,Listed among GI reactions (6.1)
+dulaglutide,Blood glucose abnormal,1035,14.065199724177900,13.205745170045700,14.980589185512000,indication-related,no,"Diabetes marker, not a listed reaction"
+dulaglutide,Accidental overdose,1897,13.072666469674900,12.476349891413300,13.69748444975710,product use or lack of efficacy,related,"Overdosage section (10) describes effects of overdose, mainly GI and mild hypoglycemia"
+dulaglutide,Injection site haemorrhage,3179,10.035377256220200,9.67955921094556,10.404275079053200,other,related,"Label lists injection-site reactions such as rash and erythema (6.1), not bleeding specifically"
+dulaglutide,Injection site mass,1435,9.5985423358792,9.101359416698500,10.122885027991300,other,related,"Same as above: injection-site reactions (6.1), mass not named"
+exenatide,Early satiety,637,197.579659599055,179.66149534691100,217.284854564413,expected pharmacologic,related,Label lists decreased appetite (6.1) and says exenatide reduces food intake (12.2)
+exenatide,Blood glucose decreased,5517,58.05309631713650,56.36688014604410,59.789755673451900,expected pharmacologic,related,"Hypoglycemia is listed (5.3, 6.1), especially with sulfonylureas or insulin"
+exenatide,Blood glucose increased,15472,50.5135886620326,49.54491053903980,51.501205911078000,indication-related,no,"Diabetes marker, not a listed reaction. Label only mentions worsening glycemic control with antibodies (5.6)"
+exenatide,Anorexia,893,30.357251399448700,28.34647014946760,32.51066914751780,expected pharmacologic,related,Decreased appetite is listed (6.1)
+exenatide,Blood glucose fluctuation,740,29.441132510366300,27.310803839447300,31.73763352366020,indication-related,no,"Diabetes marker, not a listed reaction"
+exenatide,Weight decreased,12124,23.39455439851890,22.916098933103500,23.882999331734000,expected pharmacologic,no,"Weight change appears only as a trial outcome (14), not as a listed reaction"
+exenatide,Feeling jittery,894,20.06364062200950,18.75029307453590,21.46898042654270,other,yes,Listed as a common adverse reaction (6.1 Table 3)
+exenatide,Eructation,801,17.56971444853700,16.361304098775300,18.86737535953720,expected pharmacologic,yes,Listed under GI reactions in postmarketing experience (6.2)
+exenatide,Pancreatic carcinoma,1187,17.56242051806700,16.560533557355100,18.624920108110500,other,no,"Label lists pancreatitis (5.1), not pancreatic cancer. Treat as a hypothesis"
+exenatide,Blood glucose abnormal,730,16.723155685659900,15.522221795151700,18.01700425219860,indication-related,no,"Diabetes marker, not a listed reaction"
+liraglutide,Weight loss poor,478,42.57048090426900,38.72966390272750,46.79219135421180,product use or lack of efficacy,no,Not a listed reaction. Weight appears only as a trial outcome (14)
+liraglutide,Impaired gastric emptying,655,20.895177371255400,19.308493589398700,22.61224757668010,expected pharmacologic,related,"Label says liraglutide delays gastric emptying (12.1, 12.2, 7.1) and isn't recommended in severe gastroparesis (5.6)"
+liraglutide,Pancreatitis,2360,19.989060106307700,19.162700897833600,20.85105466415500,expected pharmacologic,yes,"Warnings (5.2), trials (6.1), postmarketing (6.2)"
+liraglutide,Eructation,775,17.30973692891800,16.101030291613000,18.60918134564480,expected pharmacologic,related,Not named. Label lists other GI reactions such as dyspepsia and nausea (6.1) and severe GI reactions (5.6)
+liraglutide,Pancreatic carcinoma,964,14.37318122043300,13.471336014082300,15.335400897093700,other,no,"Label lists pancreatitis (5.2) and thyroid tumors (boxed warning, 5.1), not pancreatic cancer. Treat as a hypothesis"
+liraglutide,Pancreatitis acute,748,14.273372122386500,13.263135196575900,15.36055756988100,expected pharmacologic,yes,"""Acute pancreatitis"" is named (5.2, 6.2)"
+liraglutide,Glycosylated haemoglobin increased,781,13.248492841524300,12.330877397386200,14.234393621424300,indication-related,no,"HbA1c is the efficacy outcome (14), not a reaction"
+liraglutide,Blood glucose decreased,1191,10.623373765411200,10.02299382279400,11.259716623088500,expected pharmacologic,related,"Hypoglycemia is listed (5.4, 6.1 Table 2)"
+liraglutide,Blood glucose increased,4107,9.819267013407720,9.507983871374370,10.140741295416200,indication-related,no,"Diabetes marker, not a listed reaction"
+liraglutide,Diabetic ketoacidosis,534,9.386430269179150,8.61107058169524,10.231605044029000,indication-related,no,"Mentioned only as a risk of poorly controlled diabetes in pregnancy (8.1), not as a drug reaction"
+semaglutide,Impaired gastric emptying,4175,125.155880939473,120.59514957250700,129.88909246567700,expected pharmacologic,related,"Label says semaglutide delays gastric emptying (12.1, 12.2, 7.2, 5.10) and isn't recommended in severe gastroparesis (5.7)"
+semaglutide,Eructation,1103,16.45280406256220,15.476354849675900,17.49086035764620,expected pharmacologic,yes,Listed among GI reactions under 5% (6.1)
+semaglutide,Glycosylated haemoglobin increased,1231,13.978229771017700,13.194340417419200,14.808690798473800,indication-related,no,"HbA1c is the efficacy outcome (14), not a reaction"
+semaglutide,Intestinal obstruction,1310,9.817419295385930,9.286727630383560,10.378437427849400,expected pharmacologic,yes,Postmarketing GI reactions (6.2)
+semaglutide,Blood glucose decreased,1354,7.911396334215200,7.491799204552410,8.354494060518950,expected pharmacologic,related,"Hypoglycemia is listed (5.5, 6.1 Table 2)"
+semaglutide,Pancreatitis,1337,7.074706373772200,6.697747341632210,7.472881212460850,expected pharmacologic,yes,"Warnings (5.2), postmarketing (6.2)"
+semaglutide,Constipation,4976,6.630166586277530,6.440452121054250,6.82546941356585,expected pharmacologic,yes,Common adverse reaction (6.1 Table 1)
+semaglutide,Decreased appetite,5107,6.390751479536450,6.210128279535380,6.576628152398330,expected pharmacologic,no,Not on the Ozempic label. Check Wegovy and Rybelsus before finalizing (see below)
+semaglutide,Blood glucose increased,3460,5.210995055392880,5.034830049068810,5.393323945929660,indication-related,no,"Diabetes marker, not a listed reaction"
+semaglutide,Flatulence,1062,5.181925679622180,4.874662065675150,5.5085569804332000,expected pharmacologic,yes,Listed among GI reactions under 5% (6.1)

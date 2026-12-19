@@ -1,13 +1,13 @@
-# Load required packages for data manipulation, JSON parsing, file paths, and API requests
+# load required packages for data manipulation, JSON parsing, file paths, and API requests
 library(tidyverse)
 library(jsonlite)
 library(here)
 library(httr2)
 
-# Define the base endpoint for the openFDA Adverse Event Reporting System (FAERS) API
+# define the base endpoint for the openFDA Adverse Event Reporting System (FAERS) API
 base_url <- "https://api.fda.gov/drug/event.json"
 
-# Function to build, execute, and parson an API GET request into an R list
+# function to build, execute, and parson an API GET request into an R list
 fda_get <- function(query) {
   request(base_url) |>
     req_url_query(!!!query) |>
@@ -16,7 +16,7 @@ fda_get <- function(query) {
     resp_body_json(simplifyVector = TRUE)
 }
 
-# Fetch the top adverse reaction counts for a given generic drug name
+# fetch the top adverse reaction counts for a given generic drug name
 get_reaction_counts <- function(drug_name, limit = 500) {
   search <- paste0('patient.drug.openfda.generic_name:"', drug_name, '"')
   res <- tryCatch(
@@ -30,13 +30,13 @@ get_reaction_counts <- function(drug_name, limit = 500) {
       NULL
     }
   )
-# Return NULL if request failed; otherwise extract 'results' and tag with drug name
+# return NULL if request failed; otherwise extract 'results' and tag with drug name
   if (is.null(res)) return(NULL)
   as_tibble(res$results) |>
     mutate(drug = drug_name, .before = 1)
 }
 
-# Retrieve the total number of adverse event reports for a given drug
+# retrieve the total number of adverse event reports for a given drug
 get_total_reports <- function(drug_name) {
   search <- paste0('patient.drug.openfda.generic_name:"', drug_name, '"')
   res <- fda_get(list(search = search, limit = 1))
@@ -45,7 +45,7 @@ get_total_reports <- function(drug_name) {
 
 drugs <- c("semaglutide", "liraglutide", "dulaglutide", "exenatide")
 
-# Loop through each drug to collect reaction counts; 1-second cooldown
+# loop through each drug to collect reaction counts; 1-second cooldown
 reaction_counts <- map_dfr(drugs, function(d) {
   Sys.sleep(1)
   get_reaction_counts(d)

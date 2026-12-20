@@ -1,0 +1,152 @@
+---
+title: "Disproportionality analysis of adverse event reports for GLP-1 receptor agonists"
+author: "Rachel Truong"
+date: today
+format:
+  html:
+    toc: true
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+library(tidyverse)
+library(here)
+library(knitr)
+
+signals     <- read_csv(here("data", "clean", "signals.csv"), show_col_types = FALSE)
+validation  <- read_csv(here("data", "clean", "validation_clean.csv"), show_col_types = FALSE) |>
+  mutate(on_label = factor(on_label, levels = c("yes", "related", "no")))
+drug_totals <- read_csv(here("data", "raw", "drug_totals.csv"), show_col_types = FALSE)
+N           <- read_csv(here("data", "raw", "faers_total.csv"), show_col_types = FALSE)$N
+
+n_pairs   <- nrow(signals)
+n_signals <- sum(signals$signal)
+
+val_overall <- validation |> count(on_label) |> mutate(pct = round(100 * n / sum(n)))
+n_of <- function(level) { x <- val_overall$n[val_overall$on_label == level]; if (length(x) == 0) 0 else x }
+pct_of <- function(level) { x <- val_overall$pct[val_overall$on_label == level]; if (length(x) == 0) 0 else x }
+
+n_yes <- n_of("yes");  n_related <- n_of("related");  n_no <- n_of("no")
+pct_yes <- pct_of("yes");  pct_related <- pct_of("related");  pct_no <- pct_of("no")
+n_yes_related <- n_yes + n_related
+pct_yes_related <- round(100 * n_yes_related / nrow(validation))
+
+```
+
+## Question
+
+Which adverse reactions are reported disproportionately often for GLP-1 receptor agonists (semaglutide, liraglutide, dulaglutide, and exenatide) in the FDA Adverse Event Reporting System (FAERS), and do the strongest signals match what is already listed on the products' FDA labeling?
+
+Pharmacovigilance relies on spontaneous reports to flag possible drug safety issues. GLP-1 receptor agonists are widely used and heavily discussed, which makes them a useful test case for a reproducible signal-detection workflow and for checking such a workflow against known labeling.
+
+## Data and methods
+
+**Data source.** Adverse event report counts were retrieved from the openFDA drug event API (FAERS) in December 2026 [update with exact date]. Reports were identified by generic drug name. The database contained `r format(N, big.mark = ",")` reports in total at the time of retrieval.
+
+```{r drug-table}
+drug_totals |>
+  mutate(total_reports = format(total_reports, big.mark = ",")) |>
+  kable(col.names = c("Drug", "Reports mentioning the drug"),
+        caption = "Reports mentioning each drug (any role in the report).")
+```
+
+**Reactions analyzed.** For each drug, the 50 most frequently reported reaction terms (MedDRA preferred terms) were analyzed, giving `r n_pairs` drug-reaction pairs.
+
+**Disproportionality analysis.** For each pair, a 2x2 table was built from report counts: reports with the drug and the reaction (a), with the drug but not the reaction (b), with the reaction and other drugs (c), and with neither (d). The reporting odds ratio (ROR) and 95% confidence interval were calculated as:
+
+ROR = (a/b) / (c/d); 95% CI = exp( ln(ROR) ± 1.96 × sqrt(1/a + 1/b + 1/c + 1/d) )
+
+A pair was flagged as a signal if the lower bound of the 95% CI exceeded 1 and at least 3 reports were present. These criteria were set before examining results.
+
+**Trend.** Reports received per year (2015-2025) were counted for each drug and expressed as a share of all FAERS reports in that year.
+
+**Validation.** The 10 highest-ranked signals per drug (by ROR) were compared with one representative FDA-approved label per drug on DailyMed, searching Warnings and Precautions and Adverse Reactions (clinical trial and postmarketing) sections. Each signal was classified as *yes* (term or clear synonym listed), *related* (closely connected effect listed or pharmacology described), or *no* (not listed), and as an expected pharmacologic effect, indication-related, product use or lack of efficacy, or other.
+
+| Drug | Label used | Manufacturer | Version date |
+|---|---|---|---|
+| Dulaglutide | Trulicity (injection, solution) | Eli Lilly | November 17, 2026 |
+| Exenatide | Byetta (injection) | AstraZeneca | September 2, 2025 |
+| Liraglutide | Victoza (injection) | Novo Nordisk | October 14, 2025 |
+| Semaglutide | Ozempic (injection, solution) | Novo Nordisk | June 1, 2026 |
+
+: Labels used for validation. Labels accessed [add access date].
+
+## Results
+
+### Signals detected
+
+```{r signal-table}
+signals |>
+  group_by(drug) |>
+  summarise(`Pairs analyzed` = n(), `Signals flagged` = sum(signal)) |>
+  kable(caption = "Drug-reaction pairs analyzed and flagged as signals.")
+```
+
+Of `r n_pairs` pairs analyzed, `r n_signals` met the signal criteria. The ten highest-ranked signals for each drug are shown below.
+
+```{r forest}
+#| fig-cap: "Reporting odds ratios (log scale) for the top 10 signals per drug, colored by whether the reaction is on the product label. 95% CIs are narrower than the points because of the large number of reports."
+include_graphics(here("output", "forest_plot.png"))
+```
+
+### Trends over time
+
+```{r trend}
+#| fig-cap: "Share of all FAERS reports mentioning each drug, by year received. Reporting patterns reflect prescribing, media attention, and reporting practices, not only drug use."
+include_graphics(here("output", "trend_share.png"))
+```
+
+### Validation against product labeling
+
+Of the `r nrow(validation)` top-ranked signals, `r n_yes` (`r pct_yes`%) were listed by name on the label, `r n_related` (`r pct_related`%) were related to a labeled effect or described pharmacology, and `r n_no` (`r pct_no`%) were not listed.
+
+```{r val-drug}
+validation |>
+  count(drug, on_label) |>
+  pivot_wider(names_from = on_label, values_from = n, values_fill = 0) |>
+  kable(caption = "Label status of the top 10 signals per drug.")
+```
+
+```{r val-cat}
+validation |>
+  count(category, on_label) |>
+  pivot_wider(names_from = on_label, values_from = n, values_fill = 0) |>
+  kable(caption = "Label status by signal category.")
+```
+
+```{r val-fig}
+#| fig-cap: "Label status of the top 10 signals for each drug."
+include_graphics(here("output", "validation_by_drug.png"))
+```
+
+Agreement with labeling was highest for expected pharmacologic effects. Signals that were not listed were mostly indication-related terms (markers of diabetes itself) or product-use terms (dosing and administration), which reflect the disease and product handling rather than drug toxicity. A small number of unlisted signals, such as pancreatic carcinoma for exenatide and liraglutide, are presented as hypotheses for further review, not findings.
+
+```{r top-table}
+validation |>
+  transmute(Drug = drug, Reaction = term, Reports = a,
+            ROR = round(ror, 1), `95% CI` = paste0(round(lower, 1), "-", round(upper, 1)),
+            `On label` = on_label, Category = category) |>
+  kable(caption = "Top 10 signals per drug with label classification.")
+```
+
+## Limitations
+
+- FAERS reports are voluntary, can be duplicated, and do not establish that a drug caused a reaction.
+- There is no denominator of exposed patients, so report counts cannot be converted to incidence.
+- Reports were pooled by generic name across products, routes, and indications (for example, diabetes and weight-management products), and each drug was validated against a single product label.
+- Reporting is influenced by media attention, litigation, and changing prescribing, which can inflate counts for some reactions.
+- Many signals reflect confounding by indication: people treated for diabetes report diabetes-related events.
+- Overlapping MedDRA terms (for example, pancreatitis and acute pancreatitis) are counted as separate signals.
+- Only the 50 most frequently reported reactions per drug were analyzed, so rarer reactions were not evaluated.
+- Label classification was performed by one reviewer, and matching MedDRA terms to plain-language label text involves judgment.
+
+## Conclusions
+
+This analysis flagged `r n_signals` of `r n_pairs` drug-reaction pairs as disproportionately reported signals for four GLP-1 receptor agonists. Of the `r nrow(validation)` top-ranked signals, `r n_yes_related` (`r pct_yes_related`%) were listed on the product label or related to a labeled effect, and agreement was strongest for expected pharmacologic effects such as gastrointestinal reactions and pancreatitis. Most unlisted signals were diabetes-related markers or dosing and administration terms, which reflect the underlying disease and product handling rather than drug toxicity, while a few, such as pancreatic carcinoma for exenatide and liraglutide, are hypotheses that would need confounding by indication and reporting patterns ruled out before any conclusion. Because FAERS reports are voluntary and lack an exposure denominator, these results identify signals for further review and do not show that any drug caused a reaction. Next steps would include restricting to reports where the drug is the suspect product, grouping overlapping terms, and analyzing individual brand-name products.
+## Reproducibility
+
+All code is available in this repository. Scripts are numbered in the order they should be run (`01` through `08`), and this report reads the files they produce.

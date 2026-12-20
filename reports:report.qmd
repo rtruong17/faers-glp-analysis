@@ -45,7 +45,7 @@ Pharmacovigilance relies on spontaneous reports to flag possible drug safety iss
 
 ## Data and methods
 
-**Data source.** Adverse event report counts were retrieved from the openFDA drug event API (FAERS) in December 2026 [update with exact date]. Reports were identified by generic drug name. The database contained `r format(N, big.mark = ",")` reports in total at the time of retrieval.
+**Data source.** Adverse event report counts were retrieved from the openFDA drug event API (FAERS) in December 19, 2026 [update with exact date]. Reports were identified by generic drug name. The database contained `r format(N, big.mark = ",")` reports in total at the time of retrieval.
 
 ```{r drug-table}
 drug_totals |>

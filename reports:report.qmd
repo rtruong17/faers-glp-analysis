@@ -123,7 +123,7 @@ validation |>
 include_graphics(here("output", "validation_by_drug.png"))
 ```
 
-Agreement with labeling was highest for expected pharmacologic effects. Signals that were not listed were mostly indication-related terms (markers of diabetes itself) or product-use terms (dosing and administration), which reflect the disease and product handling rather than drug toxicity. A small number of unlisted signals, such as pancreatic carcinoma for exenatide and liraglutide, are presented as hypotheses for further review, not findings.
+Agreement with labeling was highest for expected pharmacologic effects (18 of 20 listed or related). Most signals that were not listed (14 of 18) were indication-related terms (markers of diabetes itself) or product-use terms (dosing and administration), which reflect the disease and product handling rather than drug toxicity. A small number of unlisted signals, such as pancreatic carcinoma for exenatide and liraglutide, are presented as hypotheses for further review, not findings.
 
 ```{r top-table}
 validation |>

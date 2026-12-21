@@ -45,7 +45,7 @@ Pharmacovigilance relies on spontaneous reports to flag possible drug safety iss
 
 ## Data and methods
 
-**Data source.** Adverse event report counts were retrieved from the openFDA drug event API (FAERS) in December 19, 2026 [update with exact date]. Reports were identified by generic drug name. The database contained `r format(N, big.mark = ",")` reports in total at the time of retrieval.
+**Data source.** Adverse event report counts were retrieved from the openFDA drug event API (FAERS) in December 19, 2026. Reports were identified by generic drug name. The database contained `r format(N, big.mark = ",")` reports in total at the time of retrieval.
 
 ```{r drug-table}
 drug_totals |>
@@ -73,7 +73,7 @@ A pair was flagged as a signal if the lower bound of the 95% CI exceeded 1 and a
 | Liraglutide | Victoza (injection) | Novo Nordisk | October 14, 2025 |
 | Semaglutide | Ozempic (injection, solution) | Novo Nordisk | June 1, 2026 |
 
-: Labels used for validation. Labels accessed [add access date].
+: Labels used for validation. Labels accessed December 19, 2026.
 
 ## Results
 
